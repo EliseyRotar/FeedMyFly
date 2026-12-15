@@ -20,3 +20,5 @@ debug.keystore.base64
 .build-outputs/
 app/build/
 build/
+tools/connectome/.cache/
+__pycache__/
