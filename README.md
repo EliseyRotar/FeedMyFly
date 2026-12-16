@@ -11,7 +11,11 @@ because MN9 fired, not because a line of code said so.
 
 You can open the brain at any time and watch it happen.
 
-![the fly](art/fly/preview.png)
+<p align="center">
+  <img src="docs/shot_home.png" width="30%" alt="the fly in the kitchen">
+  <img src="docs/shot_brain.png" width="30%" alt="the live brain map">
+  <img src="docs/shot_fact_it.png" width="30%" alt="a fact popup in Italian">
+</p>
 
 ## Art and sound
 

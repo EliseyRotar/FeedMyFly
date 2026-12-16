@@ -140,4 +140,22 @@
     <string name="confirm_forget">Erase everything the fly learned?</string>
     <string name="confirm_yes">Erase</string>
     <string name="confirm_no">Cancel</string>
+
+    <!-- BugReels captions -->
+    <string name="reel_emoji_1">🍌</string>
+    <string name="reel_emoji_2">🧼</string>
+    <string name="reel_emoji_3">🪰</string>
+    <string name="reel_emoji_4">🍉</string>
+    <string name="reel_emoji_5">☕</string>
+    <string name="reel_emoji_6">🌻</string>
+    <string name="reel_emoji_7">🫧</string>
+    <string name="reel_emoji_8">🥐</string>
+    <string name="reel_caption_1">banana, but make it cinematic</string>
+    <string name="reel_caption_2">soap bubble asmr, 10 hours</string>
+    <string name="reel_caption_3">fly reviews your kitchen: 3 stars</string>
+    <string name="reel_caption_4">watermelon drop, slow motion</string>
+    <string name="reel_caption_5">latte art, but it\'s vinegar</string>
+    <string name="reel_caption_6">pollen tour of the garden</string>
+    <string name="reel_caption_7">bubble pops, one by one</string>
+    <string name="reel_caption_8">crumb mountain: a climb</string>
 </resources>

@@ -97,7 +97,8 @@ fun ReelsScreen(
 @Composable
 private fun ReelCard(page: Int) {
     val palette = PALETTES[Math.floorMod(page, PALETTES.size)]
-    val caption = CAPTIONS[Math.floorMod(page * 7, CAPTIONS.size)]
+    val slot = Math.floorMod(page * 7, CAPTIONS.size)
+    val caption = stringResource(CAPTIONS[slot]) to stringResource(EMOJI[slot])
     Box(
         Modifier
             .fillMaxSize()
@@ -107,9 +108,9 @@ private fun ReelCard(page: Int) {
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Text(caption.first, style = MaterialTheme.typography.displaySmall, color = Color.White)
+            Text(caption.second, style = MaterialTheme.typography.displaySmall, color = Color.White)
             Text(
-                caption.second,
+                caption.first,
                 style = MaterialTheme.typography.titleMedium,
                 color = Color.White.copy(alpha = 0.92f),
                 textAlign = TextAlign.Center,
@@ -130,12 +131,11 @@ private val PALETTES = listOf(
 
 // Captions are nonsense on purpose: the point is the swipe, not the content.
 private val CAPTIONS = listOf(
-    "🍌" to "banana, but make it cinematic",
-    "🧼" to "soap bubble asmr, 10 hours",
-    "🪰" to "fly reviews your kitchen: 3 stars",
-    "🍉" to "watermelon drop, slow motion",
-    "☕" to "latte art, but it's vinegar",
-    "🌻" to "pollen tour of the garden",
-    "🫧" to "bubble pops, one by one",
-    "🥐" to "crumb mountain: a climb",
+    R.string.reel_caption_1, R.string.reel_caption_2, R.string.reel_caption_3, R.string.reel_caption_4,
+    R.string.reel_caption_5, R.string.reel_caption_6, R.string.reel_caption_7, R.string.reel_caption_8,
+)
+
+private val EMOJI = listOf(
+    R.string.reel_emoji_1, R.string.reel_emoji_2, R.string.reel_emoji_3, R.string.reel_emoji_4,
+    R.string.reel_emoji_5, R.string.reel_emoji_6, R.string.reel_emoji_7, R.string.reel_emoji_8,
 )

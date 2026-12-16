@@ -140,4 +140,22 @@
     <string name="confirm_forget">Cancellare tutto quello che il moscerino ha imparato?</string>
     <string name="confirm_yes">Cancella</string>
     <string name="confirm_no">Annulla</string>
+
+    <!-- BugReels captions -->
+    <string name="reel_emoji_1">🍌</string>
+    <string name="reel_emoji_2">🧼</string>
+    <string name="reel_emoji_3">🪰</string>
+    <string name="reel_emoji_4">🍉</string>
+    <string name="reel_emoji_5">☕</string>
+    <string name="reel_emoji_6">🌻</string>
+    <string name="reel_emoji_7">🫧</string>
+    <string name="reel_emoji_8">🥐</string>
+    <string name="reel_caption_1">banana, ma in versione cinematografica</string>
+    <string name="reel_caption_2">asmr di bolle di sapone, 10 ore</string>
+    <string name="reel_caption_3">un moscerino recensisce la tua cucina: 3 stelle</string>
+    <string name="reel_caption_4">anguria che cade, al rallentatore</string>
+    <string name="reel_caption_5">latte art, ma è aceto</string>
+    <string name="reel_caption_6">tour del polline in giardino</string>
+    <string name="reel_caption_7">bolle che scoppiano, una a una</string>
+    <string name="reel_caption_8">montagna di briciole: la scalata</string>
 </resources>
