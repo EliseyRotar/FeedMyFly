@@ -1,6 +1,10 @@
 # Put Feed My Fly on screen with one command, on Windows.
 #
-#   powershell -ExecutionPolicy Bypass -File tools\play.ps1
+#   pwsh -NoProfile -ExecutionPolicy Bypass -File tools\play.ps1        (PowerShell 7)
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tools\play.ps1  (Windows PowerShell)
+#
+# -NoProfile matters: a prompt theme or a profile that sets
+# $PSNativeCommandUseErrorActionPreference changes how this script sees adb.
 #
 # It uses a plugged-in phone if there is one, otherwise it sets up a throwaway
 # Android emulator (no Android Studio needed) and installs the latest published
@@ -12,6 +16,14 @@
 #Requires -Version 5.1
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# PowerShell 7.4 and newer turn a non-zero exit code from a native program into a
+# thrown error when ErrorActionPreference is Stop. adb, sdkmanager and avdmanager
+# all exit non-zero in situations this script handles itself, so turn that off and
+# keep checking exit codes by hand.
+if (Test-Path variable:PSNativeCommandUseErrorActionPreference) {
+    $PSNativeCommandUseErrorActionPreference = $false
+}
 
 $Repo    = 'EliseyRotar/FeedMyFly'
 $ApkName = 'app-sideload-release.apk'
@@ -38,9 +50,12 @@ if (Get-Command java -ErrorAction SilentlyContinue) {
 }
 if (-not $javaOk) {
     Die @"
-Java 17 or newer is needed for the Android tools. Install it with:
+Java 17 or newer is needed for the Android tools. Install it with either of:
+
   winget install EclipseAdoptium.Temurin.17.JDK
-then open a new terminal and run this script again.
+  choco install temurin17jdk
+
+then open a NEW terminal (so PATH is picked up) and run this script again.
 "@
 }
 
@@ -108,7 +123,7 @@ Say ("Got {0} MB" -f [math]::Round($size / 1MB))
 & $Adb start-server 2>&1 | Out-Null
 $device = (& $Adb devices) |
     Select-Object -Skip 1 |
-    Where-Object { $_ -match '^\S+\s+device$' } |
+    Where-Object { $_ -match '^\S+\s+device\s*$' } |
     Select-Object -First 1
 
 if ($device) {
@@ -128,6 +143,37 @@ if ($device) {
         Say "Creating the '$AvdName' virtual phone"
         'no' | & $AvdManager create avd --name $AvdName --package $Image --device 'pixel_6' --force
     }
+
+    # On an AMD processor the emulator needs the Windows Hypervisor Platform, or
+    # else Google's own driver. Without one it either refuses to start or crawls,
+    # and the error it prints on its own is not much help.
+    $accel = (& $Emulator -accel-check 2>&1) | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host $accel
+        Die @"
+The emulator has no hardware acceleration, so it would be unusably slow.
+
+On an AMD processor, turn on the Windows Hypervisor Platform. In an
+Administrator PowerShell:
+
+    Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All
+    Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform -All
+
+Reboot, then run this script again. If virtualisation ("SVM Mode" on AMD) is
+switched off in your BIOS, turn it on there too.
+
+If you would rather not enable Hyper-V, install Google's driver instead:
+
+    & "$SdkManager" --install "extras;google;Android_Emulator_Hypervisor_Driver"
+
+and then run the silent_install.bat it puts under
+$Sdk\extras\google\Android_Emulator_Hypervisor_Driver as Administrator.
+
+Simplest of all: plug an Android phone in over USB with USB debugging on,
+and run this script again. It will use the phone and skip the emulator.
+"@
+    }
+    Say "Acceleration: $($accel.Trim())"
 
     Say 'Starting the emulator (first boot takes a minute or two)'
     Start-Process -FilePath $Emulator `

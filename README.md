@@ -126,11 +126,20 @@ One command, on macOS or Linux:
 tools/play.sh
 ```
 
-On Windows:
+On Windows (PowerShell 7, or `powershell` for Windows PowerShell):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\play.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File tools\play.ps1
 ```
+
+`-NoProfile` is not decoration: a profile that sets
+`$PSNativeCommandUseErrorActionPreference` changes how the script reads adb's
+exit codes.
+
+On an AMD processor the emulator needs the Windows Hypervisor Platform, or
+Google's own hypervisor driver. The script checks before starting it and says
+which command turns it on; plugging in a phone over USB sidesteps the question
+entirely.
 
 It installs the Android command-line tools if they are missing (not the whole
 of Android Studio: about 1.5 GB instead of 10), uses a plugged-in phone if there
