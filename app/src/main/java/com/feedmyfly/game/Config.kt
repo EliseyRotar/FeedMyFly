@@ -10,21 +10,21 @@ package com.feedmyfly.game
 object Config {
     const val TICK_MS = 100L
 
-    // --- needs (per tick) ---
-    const val HUNGER_RISE = 0.00035           // full in about 48 real minutes
-    const val ENERGY_DROP_AWAKE = 0.00022
-    const val ENERGY_GAIN_ASLEEP = 0.0016
-    const val DIRT_RISE = 0.00012
+    // --- needs (per tick, 10 ticks per second) ---
+    const val HUNGER_RISE = 0.000037          // hungry again after about 45 minutes
+    const val ENERGY_DROP_AWAKE = 0.0000079   // tired after about 3 hours awake
+    const val ENERGY_GAIN_ASLEEP = 0.00014    // a full night in about 10 minutes
+    const val DIRT_RISE = 0.0000139           // grubby after about 2 hours
     const val DIRT_PER_MEAL = 0.04
     const val HUNGER_DROP_EATING = 0.012       // while MN9 is firing
     const val MOOD_SMOOTHING = 0.02
 
     // --- dopamine meter ---
     const val DOPAMINE_GAIN = 0.05
-    const val DOPAMINE_DECAY = 0.004
-    const val OVERSTIM_THRESHOLD = 0.85        // above this for a while -> jaded
-    const val OVERSTIM_RISE = 0.0022
-    const val OVERSTIM_FALL = 0.0008
+    const val DOPAMINE_DECAY = 0.0015          // the high fades over about ten minutes
+    const val OVERSTIM_THRESHOLD = 0.85        // held above this -> jaded
+    const val OVERSTIM_RISE = 0.0004           // about four minutes of non-stop reels
+    const val OVERSTIM_FALL = 0.00012
 
     // --- stimulation (how long a gesture drives its sensory neurons) ---
     const val TASTE_TICKS = 25

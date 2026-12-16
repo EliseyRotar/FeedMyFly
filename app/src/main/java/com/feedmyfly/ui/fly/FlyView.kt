@@ -93,9 +93,11 @@ private fun DrawScope.drawPart(part: FlyPart, alpha: Float = 1f) {
 
 private fun DrawScope.drawShadow(part: FlyPart, st: FlyState) {
     val f = st.flightProgress.toFloat()
-    val shrink = 1f - 0.45f * f
+    val shrink = 1f - 0.4f * f
+    // The shadow art is already soft and translucent; keep it close to full
+    // strength so the fly is planted on the surface rather than floating.
     scale(shrink, shrink, pivot = part.pivot) {
-        drawPart(part, alpha = (0.75f - 0.45f * f).coerceIn(0.1f, 0.8f))
+        drawPart(part, alpha = (1f - 0.55f * f).coerceIn(0.2f, 1f))
     }
 }
 

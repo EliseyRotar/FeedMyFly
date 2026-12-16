@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -92,13 +93,16 @@ fun HomeScreen(
                 }
         ) {
             if (sprite != null) {
+                // The fly stands on the room's surface, not in the middle of the
+                // screen: its feet sit just above the bottom panel.
                 FlyView(
                     sprite = sprite, state = state, phase = phase,
                     reduceMotion = viewModel.reduceMotion,
                     modifier = Modifier
-                        .align(Alignment.Center)
-                        .fillMaxWidth(0.82f)
-                        .padding(top = 40.dp),
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth(0.76f)
+                        .aspectRatio(1f)
+                        .padding(bottom = 150.dp),
                 )
             }
         }
