@@ -1,99 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Feed My Fly</string>
 
-    <!-- Navigation & Tabs -->
-    <string name="nav_home">Fly Room</string>
-    <string name="nav_brain">Brain View</string>
+    <!-- Rooms -->
+    <string name="room_kitchen">Kitchen</string>
+    <string name="room_bath">Bath</string>
+    <string name="room_bedroom">Bedroom</string>
+    <string name="room_garden">Garden</string>
+
+    <!-- Navigation -->
+    <string name="nav_brain">Brain</string>
     <string name="nav_reels">BugReels</string>
-    <string name="nav_about">Connectome &amp; About</string>
+    <string name="nav_dex">Neurodex</string>
+    <string name="nav_about">About</string>
     <string name="nav_settings">Settings</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
 
-    <!-- Controls & Game -->
-    <string name="btn_feed">FEED</string>
-    <string name="feed_hint_hungry">Feed sugar drop (hunger must be &gt; 10%)</string>
-    <string name="feed_hint_full">The fly is full!</string>
-    <string name="meter_hunger">Hunger: %1$d%%</string>
-    <string name="meter_dopamine">Dopamine: %1$d%%</string>
-    <string name="tap_hint">Tap left/right to loom a hand • Rub antennae in Bath mode to groom</string>
-    <string name="bath_mode_button">Bath Mode</string>
-    <string name="bath_hint">Rub the fly to stimulate Johnston\'s organ (antennal mechanosensory)</string>
+    <!-- Needs -->
+    <string name="need_hunger">Hunger</string>
+    <string name="need_energy">Energy</string>
+    <string name="need_clean">Clean</string>
+    <string name="need_dopamine">Dopamine</string>
+    <string name="percent">%1$d%%</string>
 
-    <!-- States -->
-    <string name="state_idle">Resting</string>
-    <string name="state_buzzing">Buzzing (Escape Circuit Active!)</string>
-    <string name="state_eating">Eating (Proboscis Extended)</string>
-    <string name="state_dopamine_stare">Dopamine Stare</string>
-    <string name="state_grooming">Grooming Antennae</string>
-    <string name="state_escaped">Fly took off! Returning shortly...</string>
+    <!-- Kitchen -->
+    <string name="food_sugar">Sugar</string>
+    <string name="food_banana">Banana</string>
+    <string name="food_apple">Apple</string>
+    <string name="food_coffee">Coffee bean</string>
+    <string name="food_vinegar">Vinegar</string>
+    <string name="kitchen_hint">Pick a food. Its taste goes straight into the real sugar and bitter neurons.</string>
+    <string name="kitchen_full">The fly is full. Wait until it gets hungry again.</string>
+    <string name="label_favourite">Favourite: %1$s</string>
 
-    <!-- Brain View -->
-    <string name="brain_title">Deterministic Connectome Graph</string>
-    <string name="brain_circuit_feed">FEED (Sugar &amp; MN9)</string>
-    <string name="brain_circuit_escape">ESCAPE (Looming &amp; DNp01)</string>
-    <string name="brain_circuit_reward">REWARD (Reels &amp; PAM)</string>
-    <string name="brain_circuit_groom">GROOM (Johnston &amp; Grooming)</string>
-    <string name="brain_legend_sensors">Sensory</string>
-    <string name="brain_legend_inter">Interneurons</string>
-    <string name="brain_legend_motor">Motor / PAM</string>
-    <string name="brain_node_tap_prompt">Tap any neuron to inspect connectivity</string>
-    <string name="brain_card_cell_type">Cell Type</string>
-    <string name="brain_card_root_id">FlyWire Root ID</string>
-    <string name="brain_card_side">Brain Side</string>
-    <string name="brain_card_role">Circuit Role</string>
-    <string name="brain_card_synapses_in">Incoming Synapses (in subgraph)</string>
-    <string name="brain_card_synapses_out">Outgoing Synapses (in subgraph)</string>
-    <string name="brain_firing_path_active">⚡ Firing Pathway Highlighted</string>
+    <!-- Bath -->
+    <string name="bath_hint">Rub the fly to stir its antennae. That is the Johnston\'s organ, and it makes the fly groom.</string>
+
+    <!-- Bedroom -->
+    <string name="bed_hint">Quiet and dark. The fly sleeps here when its energy runs low.</string>
+    <string name="bed_asleep">Asleep. A loud scare still wakes it.</string>
+
+    <!-- Garden -->
+    <string name="garden_hint">Tap left or right of the fly: a shadow looms on that side and the escape circuit decides what happens.</string>
+    <string name="garden_odor">Release a scent</string>
 
     <!-- Reels -->
     <string name="reels_title">BugReels</string>
-    <string name="reels_swipe_hint">Swipe up to doomscroll and stimulate visual relay cells (SENSORY_REEL)</string>
-    <string name="reel_1_title">Top 10 Ripe Bananas 🍌</string>
-    <string name="reel_1_desc">Fermenting to perfection. You won\'t believe #3!</string>
-    <string name="reel_2_title">Light Bulb Speedrun 💡</string>
-    <string name="reel_2_desc">Bouncing against the glass for 4 hours straight!</string>
-    <string name="reel_3_title">Window Physics Mystery 🪟</string>
-    <string name="reel_3_desc">I can see outside, so why can\'t I fly through?</string>
-    <string name="reel_4_title">Ultimate Sugar Crystal Feast 🍯</string>
-    <string name="reel_4_desc">Micro-drops of nectar review: 10/10 sweetness.</string>
-    <string name="reel_5_title">Antenna Grooming Routine ✨</string>
-    <string name="reel_5_desc">Keep those mechanosensory sensilla spotless.</string>
-    <string name="reel_6_title">Drosophila Dance Trend 🪰</string>
-    <string name="reel_6_desc">Wing vibration frequency test: can you hit 220 Hz?</string>
+    <string name="reels_hint">Swipe up. Every swipe feeds the visual cells that reach the reward neurons.</string>
+    <string name="reels_jaded">The fly is overstimulated. Feeding and play bring it back.</string>
 
-    <!-- About Screen -->
-    <string name="about_title">Connectome &amp; Scientific Data</string>
-    <string name="about_dataset_title">Dataset Overview</string>
-    <string name="about_dataset_desc">FlyWire adult female whole-brain connectome, materialization v783. Biological wiring of 127 real Drosophila neurons and their synaptic connections.</string>
-    <string name="about_citations_title">Scientific Citations</string>
-    <string name="about_citation_1">Dorkenwald et al. 2024 (FlyWire whole-brain connectome)</string>
-    <string name="about_citation_2">Shiu et al. 2024 (Nature 634:210, whole-brain model)</string>
-    <string name="about_citation_3">Schlegel et al. 2024 (Whole-brain annotations)</string>
-    <string name="about_license_title">Data License</string>
-    <string name="about_debug_title">Live Neural Activity Monitor</string>
-    <string name="about_debug_toggle">Show Live Brain Activation</string>
-    <string name="about_debug_mn9">MN9 Proboscis Motor:</string>
-    <string name="about_debug_dnp01_l">DNp01 Giant Fiber (L):</string>
-    <string name="about_debug_dnp01_r">DNp01 Giant Fiber (R):</string>
-    <string name="about_debug_pam">Mean PAM Dopamine:</string>
-    <string name="about_all_neurons_title">Neuron Catalog (127 Identified Cells)</string>
-    <string name="about_search_hint">Filter by cell type, role, or side...</string>
+    <!-- Statuses -->
+    <string name="status_idle">Calm</string>
+    <string name="status_eating">Eating</string>
+    <string name="status_grooming">Grooming</string>
+    <string name="status_buzzing">Startled</string>
+    <string name="status_flying">Escaping</string>
+    <string name="status_sleeping">Sleeping</string>
+    <string name="status_staring">Dopamine stare</string>
+
+    <!-- Brain view -->
+    <string name="brain_title">Live brain</string>
+    <string name="brain_legend">Green: excitatory. Red: inhibitory. Brightness: how hard the neuron is firing.</string>
+    <string name="brain_band_feed">Feeding</string>
+    <string name="brain_band_escape">Escape</string>
+    <string name="brain_band_reward">Reward</string>
+    <string name="brain_band_groom">Grooming</string>
+    <string name="brain_band_learn">Learning</string>
+    <string name="neuron_card_type">Cell type</string>
+    <string name="neuron_card_id">FlyWire root ID</string>
+    <string name="neuron_card_side">Side</string>
+    <string name="neuron_card_role">Role</string>
+    <string name="neuron_card_nt">Transmitter</string>
+    <string name="neuron_card_in">Incoming synapses</string>
+    <string name="neuron_card_out">Outgoing synapses</string>
+    <string name="neuron_card_activity">Activity</string>
+    <string name="side_left">left</string>
+    <string name="side_right">right</string>
+    <string name="side_center">center</string>
+
+    <!-- Neurodex -->
+    <string name="dex_title">Neurodex</string>
+    <string name="dex_hint">Each cell type lights up the first time you make it fire.</string>
+    <string name="dex_found">%1$d of %2$d found</string>
+    <string name="dex_locked">Not found yet</string>
+
+    <!-- Memory / learning -->
+    <string name="memory_title">What the fly learned</string>
+    <string name="memory_hint">Scents paired with reward become attractive. This is real plasticity between Kenyon cells and mushroom body output neurons.</string>
+    <string name="memory_likes">Likes</string>
+    <string name="memory_dislikes">Dislikes</string>
+    <string name="memory_neutral">No opinion</string>
+    <string name="memory_reset">Make the fly forget</string>
 
     <!-- Settings -->
-    <string name="settings_title">Settings</string>
-    <string name="settings_language">Language / Lingua</string>
-    <string name="settings_lang_en">English</string>
-    <string name="settings_lang_it">Italiano</string>
-    <string name="btn_close">Close</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_reduce_motion">Reduce motion</string>
+    <string name="settings_debug">Show live neuron values</string>
+    <string name="lang_en">English</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_system">System default</string>
 
-    <!-- Fact Popups -->
-    <string name="fact_popup_title">Connectome Discovery</string>
-    <string name="btn_dismiss">Got it</string>
+    <!-- About -->
+    <string name="about_title">About this brain</string>
+    <string name="about_intro">Every neuron in this app is a real cell from the FlyWire map of an adult fruit fly brain. Nothing here is invented: the wiring, the synapse counts and the transmitters all come from the published dataset.</string>
+    <string name="about_stats">%1$d neurons, %2$d connections, %3$d cell types</string>
+    <string name="about_model">The model</string>
+    <string name="about_model_text">Each neuron carries an activity between 0 and 1. Every 100 ms the whole network updates at once: a neuron follows the sum of its inputs, weighted by the real number of synapses and by whether they excite or inhibit. A behaviour starts when its motor neuron passes half of its maximum. There is no randomness anywhere.</string>
+    <string name="about_learning">Learning</string>
+    <string name="about_learning_text">When dopamine neurons fire while a scent is present, the synapses from the active Kenyon cells onto the mushroom body output neurons get weaker. That is how a real fly learns which smell means food, and it is why your fly becomes different from anyone else\'s.</string>
+    <string name="about_license">License and credits</string>
+    <string name="about_neurons">Every neuron in this app</string>
+    <string name="about_citations">Citations</string>
+    <string name="citation_dorkenwald">Dorkenwald S. et al. (2024). Neuronal wiring diagram of an adult brain. Nature 634, 124–138.</string>
+    <string name="citation_schlegel">Schlegel P. et al. (2024). Whole-brain annotation and multi-connectome cell typing of Drosophila. Nature 634, 139–152.</string>
+    <string name="citation_shiu">Shiu P. K. et al. (2024). A leaky integrate-and-fire computational model based on the connectome of the entire adult Drosophila brain reveals insights into sensorimotor processing. Nature 634, 210–219.</string>
+    <string name="about_debug">Live values</string>
 
+    <!-- Fact popups -->
+    <string name="fact_title">You found a neuron</string>
+    <string name="fact_got_it">Got it</string>
     <string name="fact_motor_feed">MN9 is a motor neuron that extends the fly\'s proboscis to eat. In a published whole-brain model, sugar-sensing neurons at 100 Hz drove it to about 80 percent of its maximum firing.</string>
     <string name="fact_motor_escape">DNp01 is the Giant Fiber, a pair of descending neurons at the heart of the fly\'s escape circuit. There is one on each side of the brain.</string>
     <string name="fact_sensory_loom">In this dataset, LPLC2 and LC4 cells provide the most synapses onto the Giant Fibers among visual cells. They detect objects growing larger, like a hand coming in fast.</string>
     <string name="fact_reward_pam">About 120 to 130 PAM neurons release dopamine onto the mushroom body, the fly\'s learning center, and signal reward.</string>
     <string name="fact_sensory_reel">In this subgraph the strongest route to the PAM neurons comes from visual relay cells, not from the feeding pathway. Doomscrolling wins the dopamine race in this wiring.</string>
-    <string name="fact_sensory_sugar">These 20 sugar-sensing taste neurons are real cells from the FlyWire connectome, which maps 139,255 neurons and about 50 million synapses.</string>
     <string name="fact_sensory_jon">Johnston\'s organ neurons sit in the antennae and sense movement. In a published whole-brain model, activating them predicted firing in a grooming circuit, so rubbing the fly in the bath makes it groom.</string>
+    <string name="fact_sensory_sugar">These sugar-sensing taste neurons are real cells from the FlyWire connectome, which maps 139,255 neurons and about 50 million synapses.</string>
+    <string name="fact_sensory_bitter">Bitter taste neurons sit on the same proboscis as the sugar ones, and their signal is inhibitory on the way to the feeding motor neuron. That is why a bitter food stops the fly eating even when sugar is present.</string>
+    <string name="fact_motor_groom">DNg11 is a descending neuron whose activation makes a fly rub its front legs together. Grooming is built from a small set of such commands.</string>
+    <string name="fact_kc">Kenyon cells are the memory cells of the mushroom body. A smell switches on a small, specific set of them, and that pattern is the fly\'s name for that smell.</string>
+    <string name="fact_mbon">Mushroom body output neurons read out the Kenyon cells and push the fly towards a smell or away from it. Learning works by weakening the ones that pull the wrong way.</string>
+    <string name="fact_punish_ppl1">PPL1 dopamine neurons signal punishment, the opposite of the PAM reward neurons. Their dopamine teaches the fly to avoid a smell.</string>
+
+    <!-- Misc -->
+    <string name="streak_days">%1$d day streak</string>
+    <string name="meals_eaten">%1$d meals</string>
+    <string name="confirm_forget">Erase everything the fly learned?</string>
+    <string name="confirm_yes">Erase</string>
+    <string name="confirm_no">Cancel</string>
 </resources>

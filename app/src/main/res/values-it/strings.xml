@@ -1,99 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Feed My Fly</string>
 
-    <!-- Navigation & Tabs -->
-    <string name="nav_home">Stanza del moscerino</string>
-    <string name="nav_brain">Mappa cerebrale</string>
+    <!-- Stanze -->
+    <string name="room_kitchen">Cucina</string>
+    <string name="room_bath">Bagno</string>
+    <string name="room_bedroom">Camera</string>
+    <string name="room_garden">Giardino</string>
+
+    <!-- Navigazione -->
+    <string name="nav_brain">Cervello</string>
     <string name="nav_reels">BugReels</string>
-    <string name="nav_about">Connettoma e Crediti</string>
+    <string name="nav_dex">Neurodex</string>
+    <string name="nav_about">Info</string>
     <string name="nav_settings">Impostazioni</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_back">Indietro</string>
 
-    <!-- Controls & Game -->
-    <string name="btn_feed">NUTRI</string>
-    <string name="feed_hint_hungry">Dai una goccia di zucchero (la fame deve superare il 10%)</string>
-    <string name="feed_hint_full">Il moscerino è sazio!</string>
-    <string name="meter_hunger">Fame: %1$d%%</string>
-    <string name="meter_dopamine">Dopamina: %1$d%%</string>
-    <string name="tap_hint">Tocca a sinistra/destra per simulare una mano • Strofinalo in modalità Bagnetto</string>
-    <string name="bath_mode_button">Modalità Bagnetto</string>
-    <string name="bath_hint">Strofina il moscerino per stimolare l\'organo di Johnston (meccanosensoriale)</string>
+    <!-- Bisogni -->
+    <string name="need_hunger">Fame</string>
+    <string name="need_energy">Energia</string>
+    <string name="need_clean">Pulizia</string>
+    <string name="need_dopamine">Dopamina</string>
+    <string name="percent">%1$d%%</string>
 
-    <!-- States -->
-    <string name="state_idle">A riposo</string>
-    <string name="state_buzzing">Ronzio (Circuito di fuga attivo!)</string>
-    <string name="state_eating">Mangia (Proboscide estesa)</string>
-    <string name="state_dopamine_stare">Sguardo da Dopamina</string>
-    <string name="state_grooming">Pulizia delle antenne</string>
-    <string name="state_escaped">Il moscerino è fuggito! Torna tra poco...</string>
+    <!-- Cucina -->
+    <string name="food_sugar">Zucchero</string>
+    <string name="food_banana">Banana</string>
+    <string name="food_apple">Mela</string>
+    <string name="food_coffee">Chicco di caffè</string>
+    <string name="food_vinegar">Aceto</string>
+    <string name="kitchen_hint">Scegli un cibo. Il suo sapore entra direttamente nei veri neuroni dello zucchero e dell\'amaro.</string>
+    <string name="kitchen_full">Il moscerino è sazio. Aspetta che gli torni fame.</string>
+    <string name="label_favourite">Preferito: %1$s</string>
 
-    <!-- Brain View -->
-    <string name="brain_title">Grafo Deterministico del Connettoma</string>
-    <string name="brain_circuit_feed">CIRCUITO NUTRIZIONE (Zucchero e MN9)</string>
-    <string name="brain_circuit_escape">CIRCUITO FUGA (Avvicinamento e DNp01)</string>
-    <string name="brain_circuit_reward">CIRCUITO RICOMPENSA (Reels e PAM)</string>
-    <string name="brain_circuit_groom">CIRCUITO PULIZIA (Johnston e Toeletta)</string>
-    <string name="brain_legend_sensors">Sensoriali</string>
-    <string name="brain_legend_inter">Interneuroni</string>
-    <string name="brain_legend_motor">Motori / PAM</string>
-    <string name="brain_node_tap_prompt">Tocca un neurone per ispezionare la connettività</string>
-    <string name="brain_card_cell_type">Tipo cellulare</string>
-    <string name="brain_card_root_id">ID Principale FlyWire</string>
-    <string name="brain_card_side">Lato cerebrale</string>
-    <string name="brain_card_role">Ruolo nel circuito</string>
-    <string name="brain_card_synapses_in">Sinapsi in ingresso (nel sottografo)</string>
-    <string name="brain_card_synapses_out">Sinapsi in uscita (nel sottografo)</string>
-    <string name="brain_firing_path_active">⚡ Via neurale attiva evidenziata</string>
+    <!-- Bagno -->
+    <string name="bath_hint">Strofina il moscerino per muovergli le antenne. È l\'organo di Johnston, e lo fa pulire.</string>
 
-    <!-- Reels -->
+    <!-- Camera -->
+    <string name="bed_hint">Silenzio e buio. Qui il moscerino dorme quando ha poca energia.</string>
+    <string name="bed_asleep">Dorme. Uno spavento forte lo sveglia lo stesso.</string>
+
+    <!-- Giardino -->
+    <string name="garden_hint">Tocca a sinistra o a destra del moscerino: un\'ombra incombe da quel lato e decide il circuito di fuga.</string>
+    <string name="garden_odor">Libera un odore</string>
+
+    <!-- Reel -->
     <string name="reels_title">BugReels</string>
-    <string name="reels_swipe_hint">Scorri verso l\'alto per fare doomscrolling e stimolare i relè visivi (SENSORY_REEL)</string>
-    <string name="reel_1_title">Top 10 Banane Mature 🍌</string>
-    <string name="reel_1_desc">Fermentate alla perfezione. La numero 3 ti sorprenderà!</string>
-    <string name="reel_2_title">Speedrun Lampadina 💡</string>
-    <string name="reel_2_desc">A sbattere contro il vetro per 4 ore consecutive!</string>
-    <string name="reel_3_title">Il Mistero della Finestra 🪟</string>
-    <string name="reel_3_desc">Vedo il giardino fuori, perché continuo a sbatterci contro?</string>
-    <string name="reel_4_title">Banchetto di Zucchero Puro 🍯</string>
-    <string name="reel_4_desc">Recensione micro-gocce di nettare: dolcezza 10 su 10.</string>
-    <string name="reel_5_title">Routine Pulizia Antenne ✨</string>
-    <string name="reel_5_desc">Mantenere le sensilla meccanosensoriali sempre impeccabili.</string>
-    <string name="reel_6_title">Trend di Danza Drosophila 🪰</string>
-    <string name="reel_6_desc">Test frequenza vibrazione alare: riesci a raggiungere 220 Hz?</string>
+    <string name="reels_hint">Scorri verso l\'alto. Ogni scorrimento alimenta le cellule visive che arrivano ai neuroni della ricompensa.</string>
+    <string name="reels_jaded">Il moscerino è sovrastimolato. Cibo e gioco lo fanno tornare in sé.</string>
 
-    <!-- About Screen -->
-    <string name="about_title">Connettoma e Dati Scientifici</string>
-    <string name="about_dataset_title">Panoramica del Set di Dati</string>
-    <string name="about_dataset_desc">Connettoma dell\'intero cervello di Drosophila femmina adulta FlyWire, materializzazione v783. Circuito biologico reale di 127 neuroni e relative connessioni sinaptiche.</string>
-    <string name="about_citations_title">Citazioni Scientifiche</string>
-    <string name="about_citation_1">Dorkenwald et al. 2024 (Connettoma dell\'intero cervello FlyWire)</string>
-    <string name="about_citation_2">Shiu et al. 2024 (Nature 634:210, modello dell\'intero cervello)</string>
-    <string name="about_citation_3">Schlegel et al. 2024 (Annotazioni sull\'intero cervello)</string>
-    <string name="about_license_title">Licenza dei Dati</string>
-    <string name="about_debug_title">Monitor Attività Neurale in Tempo Reale</string>
-    <string name="about_debug_toggle">Mostra Attivazione Neurale in Diretta</string>
-    <string name="about_debug_mn9">Motore Proboscide MN9:</string>
-    <string name="about_debug_dnp01_l">Fibra Gigante DNp01 (S):</string>
-    <string name="about_debug_dnp01_r">Fibra Gigante DNp01 (D):</string>
-    <string name="about_debug_pam">Dopamina Media PAM:</string>
-    <string name="about_all_neurons_title">Catalogo Neuroni (127 Cellule Identificate)</string>
-    <string name="about_search_hint">Filtra per tipo cellulare, ruolo o lato...</string>
+    <!-- Stati -->
+    <string name="status_idle">Tranquillo</string>
+    <string name="status_eating">Sta mangiando</string>
+    <string name="status_grooming">Si pulisce</string>
+    <string name="status_buzzing">Spaventato</string>
+    <string name="status_flying">In fuga</string>
+    <string name="status_sleeping">Dorme</string>
+    <string name="status_staring">Sguardo da dopamina</string>
 
-    <!-- Settings -->
-    <string name="settings_title">Impostazioni</string>
-    <string name="settings_language">Lingua / Language</string>
-    <string name="settings_lang_en">English</string>
-    <string name="settings_lang_it">Italiano</string>
-    <string name="btn_close">Chiudi</string>
+    <!-- Vista cervello -->
+    <string name="brain_title">Cervello in diretta</string>
+    <string name="brain_legend">Verde: eccitatorio. Rosso: inibitorio. Luminosità: quanto sta scaricando il neurone.</string>
+    <string name="brain_band_feed">Alimentazione</string>
+    <string name="brain_band_escape">Fuga</string>
+    <string name="brain_band_reward">Ricompensa</string>
+    <string name="brain_band_groom">Pulizia</string>
+    <string name="brain_band_learn">Apprendimento</string>
+    <string name="neuron_card_type">Tipo cellulare</string>
+    <string name="neuron_card_id">ID radice FlyWire</string>
+    <string name="neuron_card_side">Lato</string>
+    <string name="neuron_card_role">Ruolo</string>
+    <string name="neuron_card_nt">Neurotrasmettitore</string>
+    <string name="neuron_card_in">Sinapsi in entrata</string>
+    <string name="neuron_card_out">Sinapsi in uscita</string>
+    <string name="neuron_card_activity">Attività</string>
+    <string name="side_left">sinistra</string>
+    <string name="side_right">destra</string>
+    <string name="side_center">centro</string>
 
-    <!-- Fact Popups -->
-    <string name="fact_popup_title">Curiosità sul Connettoma</string>
-    <string name="btn_dismiss">Ho capito</string>
+    <!-- Neurodex -->
+    <string name="dex_title">Neurodex</string>
+    <string name="dex_hint">Ogni tipo cellulare si accende la prima volta che lo fai scaricare.</string>
+    <string name="dex_found">%1$d di %2$d trovati</string>
+    <string name="dex_locked">Non ancora trovato</string>
 
+    <!-- Memoria -->
+    <string name="memory_title">Cosa ha imparato il moscerino</string>
+    <string name="memory_hint">Gli odori associati a una ricompensa diventano attraenti. È plasticità vera tra le cellule di Kenyon e i neuroni di uscita del corpo fungiforme.</string>
+    <string name="memory_likes">Gli piace</string>
+    <string name="memory_dislikes">Non gli piace</string>
+    <string name="memory_neutral">Indifferente</string>
+    <string name="memory_reset">Fai dimenticare tutto</string>
+
+    <!-- Impostazioni -->
+    <string name="settings_language">Lingua</string>
+    <string name="settings_sound">Suono</string>
+    <string name="settings_reduce_motion">Riduci il movimento</string>
+    <string name="settings_debug">Mostra i valori dei neuroni</string>
+    <string name="lang_en">English</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_system">Lingua di sistema</string>
+
+    <!-- Info -->
+    <string name="about_title">Questo cervello</string>
+    <string name="about_intro">Ogni neurone di questa app è una cellula reale della mappa FlyWire del cervello di un moscerino adulto. Niente è inventato: il cablaggio, il numero di sinapsi e i neurotrasmettitori vengono tutti dal set di dati pubblicato.</string>
+    <string name="about_stats">%1$d neuroni, %2$d connessioni, %3$d tipi cellulari</string>
+    <string name="about_model">Il modello</string>
+    <string name="about_model_text">Ogni neurone ha un\'attività tra 0 e 1. Ogni 100 ms tutta la rete si aggiorna insieme: un neurone segue la somma dei suoi ingressi, pesata dal numero reale di sinapsi e dal fatto che eccitino o inibiscano. Un comportamento parte quando il suo motoneurone supera metà del massimo. Non c\'è nessuna casualità.</string>
+    <string name="about_learning">L\'apprendimento</string>
+    <string name="about_learning_text">Quando i neuroni della dopamina scaricano mentre c\'è un odore, le sinapsi dalle cellule di Kenyon attive verso i neuroni di uscita del corpo fungiforme si indeboliscono. È così che un moscerino vero impara quale odore significa cibo, ed è il motivo per cui il tuo moscerino diventa diverso da quello di chiunque altro.</string>
+    <string name="about_license">Licenza e crediti</string>
+    <string name="about_neurons">Tutti i neuroni dell\'app</string>
+    <string name="about_citations">Citazioni</string>
+    <string name="citation_dorkenwald">Dorkenwald S. et al. (2024). Neuronal wiring diagram of an adult brain. Nature 634, 124–138.</string>
+    <string name="citation_schlegel">Schlegel P. et al. (2024). Whole-brain annotation and multi-connectome cell typing of Drosophila. Nature 634, 139–152.</string>
+    <string name="citation_shiu">Shiu P. K. et al. (2024). A leaky integrate-and-fire computational model based on the connectome of the entire adult Drosophila brain reveals insights into sensorimotor processing. Nature 634, 210–219.</string>
+    <string name="about_debug">Valori in diretta</string>
+
+    <!-- Fatti -->
+    <string name="fact_title">Hai trovato un neurone</string>
+    <string name="fact_got_it">Ho capito</string>
     <string name="fact_motor_feed">MN9 è un motoneurone che estende la proboscide del moscerino per mangiare. In un modello pubblicato dell\'intero cervello, i neuroni del gusto dello zucchero a 100 Hz lo portavano a circa l\'80 per cento della sua attività massima.</string>
     <string name="fact_motor_escape">DNp01 è la fibra gigante (Giant Fiber), una coppia di neuroni discendenti al centro del circuito di fuga del moscerino. Ce n\'è uno su ciascun lato del cervello.</string>
     <string name="fact_sensory_loom">In questo set di dati, le cellule LPLC2 e LC4 forniscono il maggior numero di sinapsi alle fibre giganti tra le cellule visive. Rilevano oggetti che si ingrandiscono, come una mano che arriva veloce.</string>
     <string name="fact_reward_pam">Circa 120-130 neuroni PAM rilasciano dopamina sul corpo fungiforme, il centro dell\'apprendimento del moscerino, e segnalano la ricompensa.</string>
     <string name="fact_sensory_reel">In questo sottografo la via più forte verso i neuroni PAM parte da cellule visive di relè, non dalla via dell\'alimentazione. In questo cablaggio il doomscrolling vince la corsa alla dopamina.</string>
-    <string name="fact_sensory_sugar">Questi 20 neuroni del gusto per lo zucchero sono cellule reali del connettoma FlyWire, che mappa 139.255 neuroni e circa 50 milioni di sinapsi.</string>
     <string name="fact_sensory_jon">I neuroni dell\'organo di Johnston si trovano nelle antenne e percepiscono il movimento. In un modello pubblicato dell\'intero cervello, attivarli prevedeva l\'attività di un circuito di pulizia (grooming), quindi strofinare il moscerino nella vasca lo fa pulire.</string>
+    <string name="fact_sensory_sugar">Questi neuroni del gusto per lo zucchero sono cellule reali del connettoma FlyWire, che mappa 139.255 neuroni e circa 50 milioni di sinapsi.</string>
+    <string name="fact_sensory_bitter">I neuroni del gusto amaro stanno sulla stessa proboscide di quelli dello zucchero, e il loro segnale è inibitorio sulla strada verso il motoneurone dell\'alimentazione. Per questo un cibo amaro ferma il moscerino anche quando c\'è dello zucchero.</string>
+    <string name="fact_motor_groom">DNg11 è un neurone discendente la cui attivazione fa strofinare al moscerino le zampe anteriori. La pulizia è costruita con un piccolo insieme di comandi come questo.</string>
+    <string name="fact_kc">Le cellule di Kenyon sono le cellule della memoria del corpo fungiforme. Un odore ne accende un gruppo piccolo e specifico, e quel disegno è il nome che il moscerino dà a quell\'odore.</string>
+    <string name="fact_mbon">I neuroni di uscita del corpo fungiforme leggono le cellule di Kenyon e spingono il moscerino verso un odore o lontano da esso. L\'apprendimento funziona indebolendo quelli che tirano dalla parte sbagliata.</string>
+    <string name="fact_punish_ppl1">I neuroni dopaminergici PPL1 segnalano la punizione, al contrario dei neuroni PAM della ricompensa. La loro dopamina insegna al moscerino a evitare un odore.</string>
+
+    <!-- Varie -->
+    <string name="streak_days">%1$d giorni di fila</string>
+    <string name="meals_eaten">%1$d pasti</string>
+    <string name="confirm_forget">Cancellare tutto quello che il moscerino ha imparato?</string>
+    <string name="confirm_yes">Cancella</string>
+    <string name="confirm_no">Annulla</string>
 </resources>
