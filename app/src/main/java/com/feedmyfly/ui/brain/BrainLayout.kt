@@ -49,10 +49,10 @@ class BrainLayout(private val connectome: Connectome) {
                 // Lay the column out as a tidy grid so even 120 Kenyon cells stay readable.
                 val cols = max(1, min(7, Math.ceil(sqrt(list.size.toDouble() / 2.2)).toInt()))
                 val rows = Math.ceil(list.size / cols.toDouble()).toInt()
-                val x0 = 0.10f + c * 0.36f
-                val y0 = b * bandH + bandH * 0.22f
-                val w = 0.26f
-                val h = bandH * 0.62f
+                val x0 = 0.09f + c * 0.32f
+                val y0 = b * bandH + bandH * 0.30f
+                val w = 0.21f
+                val h = bandH * 0.55f
                 list.forEachIndexed { i, idx ->
                     val cx = i % cols
                     val cy = i / cols
@@ -71,26 +71,36 @@ class BrainLayout(private val connectome: Connectome) {
             list.map { Triple(it.pre, it.post, it.sign * (it.count.toFloat() / maxCount)) }
         }
 
-    fun draw(scope: DrawScope, activations: FloatArray, lit: Set<Int>, selected: Int?) = with(scope) {
+    /** Maps a normalized position into the drawing area. */
+    private fun place(i: Int, top: Float, w: Float, h: Float, bottom: Float = 0f) =
+        Offset(pos[i].x * w, top + pos[i].y * (h - top - bottom))
+
+    fun draw(
+        scope: DrawScope,
+        activations: FloatArray,
+        lit: Set<Int>,
+        selected: Int?,
+        top: Float = 0f,
+        bottom: Float = 0f,
+    ) = with(scope) {
         val w = size.width
         val h = size.height
-        fun p(i: Int) = Offset(pos[i].x * w, pos[i].y * h)
+        fun p(i: Int) = place(i, top, w, h, bottom)
 
-        // band separators
         for (b in 1 until bands.size) {
-            val y = h * b / bands.size
-            drawLine(Color(0x22000000), Offset(0f, y), Offset(w, y), strokeWidth = 1f)
+            val y = top + (h - top - bottom) * b / bands.size
+            drawLine(Color(0x14FFFFFF), Offset(0f, y), Offset(w, y), strokeWidth = 1f)
         }
 
         for ((pre, post, signed) in edges) {
             val strength = kotlin.math.abs(signed)
             val activeEdge = pre in lit && post in lit
-            val alpha = (0.06f + 0.5f * strength) * (if (activeEdge) 2.4f else 1f)
-            val color = if (signed >= 0) Color(0xFF3FA34D) else Color(0xFFC0392B)
+            val alpha = (0.05f + 0.35f * strength) * (if (activeEdge) 3.2f else 1f)
+            val color = if (signed >= 0) Color(0xFF4FD37A) else Color(0xFFFF6A5B)
             drawLine(
-                color.copy(alpha = alpha.coerceIn(0f, 0.85f)),
+                color.copy(alpha = alpha.coerceIn(0f, 0.9f)),
                 p(pre), p(post),
-                strokeWidth = (0.6f + 2.4f * strength) * (if (activeEdge) 1.8f else 1f),
+                strokeWidth = (0.6f + 2.2f * strength) * (if (activeEdge) 2f else 1f),
             )
         }
 
@@ -98,18 +108,27 @@ class BrainLayout(private val connectome: Connectome) {
             val a = activations.getOrElse(n.index) { 0f }.coerceIn(0f, 1f)
             val base = roleColor(n.role)
             val center = p(n.index)
-            val r = (if (n.role.isMotor) 9f else if (n.role == Role.KC) 3.6f else 5.5f) * (1f + 0.5f * a)
-            if (a > 0.25f) drawCircle(base.copy(alpha = 0.25f * a), r * 2.6f, center)
-            drawCircle(blend(base.copy(alpha = 0.45f), base, a), r, center)
-            if (n.index == selected) drawCircle(Color.White, r + 4f, center, style = Stroke(2.5f))
+            val r = (if (n.role.isMotor) 10f else if (n.role == Role.KC) 3.8f else 6f) * (1f + 0.55f * a)
+            // Dim at rest, glowing when the neuron fires: brightness is activation.
+            if (a > 0.08f) {
+                drawCircle(base.copy(alpha = 0.30f * a), r * 3.4f, center)
+                drawCircle(base.copy(alpha = 0.45f * a), r * 1.9f, center)
+            }
+            drawCircle(blend(base.copy(alpha = 0.34f), base, a), r, center)
+            if (a > 0.6f) drawCircle(Color.White.copy(alpha = (a - 0.6f) * 2f), r * 0.42f, center)
+            if (n.index == selected) drawCircle(Color.White, r + 5f, center, style = Stroke(2.5f))
         }
     }
 
-    fun hitTest(point: Offset, w: Float, h: Float): Int? {
+    fun bandLabelY(band: Int, top: Float, h: Float): Float =
+        top + (h - top) * (band + 0.08f) / bands.size
+
+    fun hitTest(point: Offset, w: Float, h: Float, top: Float = 0f, bottom: Float = 0f): Int? {
         var best: Int? = null
-        var bestD = 28f
+        var bestD = 34f
         connectome.neurons.forEach { n ->
-            val d = hypot(point.x - pos[n.index].x * w, point.y - pos[n.index].y * h)
+            val c = place(n.index, top, w, h, bottom)
+            val d = hypot(point.x - c.x, point.y - c.y)
             if (d < bestD) { bestD = d; best = n.index }
         }
         return best
@@ -124,7 +143,7 @@ class BrainLayout(private val connectome: Connectome) {
 
     private fun roleColor(role: Role): Color = when (role) {
         Role.SENSORY_SUGAR -> Color(0xFFE8A33D)
-        Role.SENSORY_BITTER -> Color(0xFF7A5230)
+        Role.SENSORY_BITTER -> Color(0xFFB07A4A)
         Role.SENSORY_LOOM -> Color(0xFF4FA3D1)
         Role.SENSORY_JON -> Color(0xFF8E7CC3)
         Role.SENSORY_REEL -> Color(0xFFE05297)
@@ -133,8 +152,8 @@ class BrainLayout(private val connectome: Connectome) {
         Role.KC -> Color(0xFFB7A6E0)
         Role.MBON -> Color(0xFF5B6BBF)
         Role.REWARD_PAM -> Color(0xFFD94FA0)
-        Role.PUNISH_PPL1 -> Color(0xFF2F4858)
-        Role.INTER -> Color(0xFF9C8A6E)
+        Role.PUNISH_PPL1 -> Color(0xFF7FA6C4)
+        Role.INTER -> Color(0xFFBFAE92)
         Role.MOTOR_FEED -> Color(0xFFE2703A)
         Role.MOTOR_ESCAPE -> Color(0xFFB5362C)
         Role.MOTOR_GROOM -> Color(0xFF53A2A0)
