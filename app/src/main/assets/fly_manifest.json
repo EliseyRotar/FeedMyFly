@@ -7,10 +7,10 @@
    "name": "shadow",
    "file": "fly_shadow",
    "z": 0,
-   "x": 119,
-   "y": 722,
-   "w": 786,
-   "h": 232,
+   "x": 158,
+   "y": 734,
+   "w": 708,
+   "h": 208,
    "pivotX": 512,
    "pivotY": 838
   },
@@ -62,12 +62,12 @@
    "name": "abdomen",
    "file": "fly_abdomen",
    "z": 3,
-   "x": 376,
-   "y": 80,
-   "w": 272,
-   "h": 340,
+   "x": 374,
+   "y": 118,
+   "w": 276,
+   "h": 328,
    "pivotX": 512,
-   "pivotY": 367.6
+   "pivotY": 395.4
   },
   {
    "name": "wing_l",

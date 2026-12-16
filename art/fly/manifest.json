@@ -1,0 +1,276 @@
+{
+ "space": 1024,
+ "scale": 2,
+ "notes": "Coordinates in fly-space units (PNG pixels / scale). l/r = the fly's own left/right (fly faces the viewer, so l is on screen right). Draw in ascending z. Pivots are rotation joints: wing hinge, coxa (leg upper), knee (leg lower = end of upper), antenna base, proboscis base (scale along +y from it), head at neck.",
+ "parts": [
+  {
+   "name": "shadow",
+   "file": "fly_shadow",
+   "z": 0,
+   "x": 158,
+   "y": 734,
+   "w": 708,
+   "h": 208,
+   "pivotX": 512,
+   "pivotY": 838
+  },
+  {
+   "name": "leg_l3_lower",
+   "file": "fly_leg_l3_lower",
+   "z": 1,
+   "x": 750,
+   "y": 380,
+   "w": 206,
+   "h": 334,
+   "pivotX": 762,
+   "pivotY": 392
+  },
+  {
+   "name": "leg_r3_lower",
+   "file": "fly_leg_r3_lower",
+   "z": 1,
+   "x": 68,
+   "y": 380,
+   "w": 206,
+   "h": 334,
+   "pivotX": 262,
+   "pivotY": 392
+  },
+  {
+   "name": "leg_l3_upper",
+   "file": "fly_leg_l3_upper",
+   "z": 2,
+   "x": 572,
+   "y": 377,
+   "w": 205,
+   "h": 95,
+   "pivotX": 592,
+   "pivotY": 452
+  },
+  {
+   "name": "leg_r3_upper",
+   "file": "fly_leg_r3_upper",
+   "z": 2,
+   "x": 247,
+   "y": 377,
+   "w": 205,
+   "h": 95,
+   "pivotX": 432,
+   "pivotY": 452
+  },
+  {
+   "name": "abdomen",
+   "file": "fly_abdomen",
+   "z": 3,
+   "x": 374,
+   "y": 118,
+   "w": 276,
+   "h": 328,
+   "pivotX": 512,
+   "pivotY": 395.4
+  },
+  {
+   "name": "wing_l",
+   "file": "fly_wing_l",
+   "z": 4,
+   "x": 608,
+   "y": 69,
+   "w": 262,
+   "h": 276,
+   "pivotX": 614,
+   "pivotY": 338
+  },
+  {
+   "name": "wing_r",
+   "file": "fly_wing_r",
+   "z": 4,
+   "x": 154,
+   "y": 69,
+   "w": 262,
+   "h": 276,
+   "pivotX": 410,
+   "pivotY": 338
+  },
+  {
+   "name": "leg_l2_lower",
+   "file": "fly_leg_l2_lower",
+   "z": 5,
+   "x": 784,
+   "y": 560,
+   "w": 128,
+   "h": 296,
+   "pivotX": 796,
+   "pivotY": 572
+  },
+  {
+   "name": "leg_r2_lower",
+   "file": "fly_leg_r2_lower",
+   "z": 5,
+   "x": 112,
+   "y": 560,
+   "w": 128,
+   "h": 296,
+   "pivotX": 228,
+   "pivotY": 572
+  },
+  {
+   "name": "leg_l2_upper",
+   "file": "fly_leg_l2_upper",
+   "z": 6,
+   "x": 588,
+   "y": 532,
+   "w": 223,
+   "h": 55,
+   "pivotX": 608,
+   "pivotY": 552
+  },
+  {
+   "name": "leg_r2_upper",
+   "file": "fly_leg_r2_upper",
+   "z": 6,
+   "x": 213,
+   "y": 532,
+   "w": 223,
+   "h": 55,
+   "pivotX": 416,
+   "pivotY": 552
+  },
+  {
+   "name": "thorax",
+   "file": "fly_thorax",
+   "z": 7,
+   "x": 325,
+   "y": 170,
+   "w": 374,
+   "h": 417,
+   "pivotX": 512,
+   "pivotY": 425
+  },
+  {
+   "name": "proboscis",
+   "file": "fly_proboscis",
+   "z": 8,
+   "x": 474,
+   "y": 685,
+   "w": 76,
+   "h": 130,
+   "pivotX": 512,
+   "pivotY": 706
+  },
+  {
+   "name": "head",
+   "file": "fly_head",
+   "z": 9,
+   "x": 310,
+   "y": 413,
+   "w": 404,
+   "h": 337,
+   "pivotX": 512,
+   "pivotY": 520
+  },
+  {
+   "name": "eye_l",
+   "file": "fly_eye_l",
+   "z": 10,
+   "x": 536,
+   "y": 472,
+   "w": 204,
+   "h": 248,
+   "pivotX": 638,
+   "pivotY": 596
+  },
+  {
+   "name": "eye_r",
+   "file": "fly_eye_r",
+   "z": 10,
+   "x": 284,
+   "y": 472,
+   "w": 204,
+   "h": 248,
+   "pivotX": 386,
+   "pivotY": 596
+  },
+  {
+   "name": "antenna_l",
+   "file": "fly_antenna_l",
+   "z": 11,
+   "x": 503,
+   "y": 564,
+   "w": 128,
+   "h": 109,
+   "pivotX": 526,
+   "pivotY": 596
+  },
+  {
+   "name": "antenna_r",
+   "file": "fly_antenna_r",
+   "z": 11,
+   "x": 393,
+   "y": 564,
+   "w": 134,
+   "h": 109,
+   "pivotX": 498,
+   "pivotY": 596
+  },
+  {
+   "name": "leg_l1_upper",
+   "file": "fly_leg_l1_upper",
+   "z": 12,
+   "x": 530,
+   "y": 706,
+   "w": 113,
+   "h": 73,
+   "pivotX": 550,
+   "pivotY": 726
+  },
+  {
+   "name": "leg_r1_upper",
+   "file": "fly_leg_r1_upper",
+   "z": 12,
+   "x": 381,
+   "y": 706,
+   "w": 113,
+   "h": 73,
+   "pivotX": 474,
+   "pivotY": 726
+  },
+  {
+   "name": "leg_l1_lower",
+   "file": "fly_leg_l1_lower",
+   "z": 13,
+   "x": 616,
+   "y": 752,
+   "w": 94,
+   "h": 162,
+   "pivotX": 628,
+   "pivotY": 764
+  },
+  {
+   "name": "leg_r1_lower",
+   "file": "fly_leg_r1_lower",
+   "z": 13,
+   "x": 314,
+   "y": 752,
+   "w": 94,
+   "h": 162,
+   "pivotX": 396,
+   "pivotY": 764
+  }
+ ],
+ "eyes": {
+  "eye_l": {
+   "cx": 638,
+   "cy": 596,
+   "rx": 99,
+   "ry": 122,
+   "rotationDeg": 11
+  },
+  "eye_r": {
+   "cx": 386,
+   "cy": 596,
+   "rx": 99,
+   "ry": 122,
+   "rotationDeg": -11
+  }
+ }
+}

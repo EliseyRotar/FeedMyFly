@@ -195,7 +195,19 @@ private fun FoodRow(viewModel: FlyViewModel, state: FlyState) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(Food.entries) { food ->
             val enabled = food.sugar <= 0.5 || state.hunger > 0.1
-            FilledTonalButton(onClick = { viewModel.feed(food) }, enabled = enabled) {
+            FilledTonalButton(
+                onClick = { viewModel.feed(food) },
+                enabled = enabled,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                    start = 10.dp, end = 16.dp, top = 8.dp, bottom = 8.dp
+                ),
+            ) {
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(foodArt(food)),
+                    contentDescription = null,
+                    modifier = Modifier.size(28.dp),
+                )
+                Spacer(Modifier.width(8.dp))
                 Text(stringResource(foodLabel(food)))
             }
         }
@@ -253,6 +265,14 @@ private fun roomLabel(r: Room) = when (r) {
     Room.BATH -> R.string.room_bath
     Room.BEDROOM -> R.string.room_bedroom
     Room.GARDEN -> R.string.room_garden
+}
+
+private fun foodArt(f: Food) = when (f) {
+    Food.SUGAR -> R.drawable.prop_food_sugar
+    Food.BANANA -> R.drawable.prop_food_banana
+    Food.APPLE -> R.drawable.prop_food_apple
+    Food.COFFEE -> R.drawable.prop_food_bitter
+    Food.VINEGAR -> R.drawable.prop_drop_water
 }
 
 private fun foodLabel(f: Food) = when (f) {

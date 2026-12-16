@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 540"><defs><filter id="f1" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="940"><feGaussianBlur stdDeviation="1"/></filter><filter id="f2" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="940"><feGaussianBlur stdDeviation="2"/></filter><filter id="f3" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="940"><feGaussianBlur stdDeviation="3"/></filter><filter id="f4" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="940"><feGaussianBlur stdDeviation="4"/></filter><filter id="f6" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="940"><feGaussianBlur stdDeviation="6"/></filter><filter id="f8" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="940"><feGaussianBlur stdDeviation="8"/></filter><filter id="f12" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="940"><feGaussianBlur stdDeviation="12"/></filter><filter id="f16" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="940"><feGaussianBlur stdDeviation="16"/></filter><filter id="f24" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="940"><feGaussianBlur stdDeviation="24"/></filter>
+<filter id="grainP" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="540"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 -1.8 1.0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B5F86"/><stop offset="1" stop-color="#2E3050"/></linearGradient>
+<linearGradient id="phr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9EC4"/><stop offset="1" stop-color="#9C8CFF"/></linearGradient>
+<rect x="18" y="22" width="270" height="510" rx="44" fill="#141428" opacity="0.3" filter="url(#f8)" mask="url(#scr)"/>
+<mask id="scr" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="540"><rect width="300" height="540" fill="#fff"/><rect x="24" y="26" width="242" height="478" rx="32" fill="#000"/></mask>
+<rect x="10" y="10" width="270" height="510" rx="44" fill="url(#ph)" mask="url(#scr)"/>
+<rect x="10" y="10" width="270" height="510" rx="44" fill="none" stroke="url(#phr)" stroke-width="6"/>
+<!-- the screen (x24 y26 w242 h478 r32 in 1x units) is a transparent hole: code draws the reel content behind the frame -->
+<rect x="24" y="26" width="242" height="478" rx="32" fill="none" stroke="#000" stroke-width="3" opacity="0.5"/>
+<rect x="112" y="36" width="66" height="16" rx="8" fill="#20203A"/>
+<circle cx="164" cy="44" r="4" fill="#3A3A66"/>
+<path d="M40,40 C80,30 140,30 200,40" stroke="#FFFFFF" stroke-width="10" fill="none" opacity="0.10" stroke-linecap="round" filter="url(#f3)"/>
+<rect x="6" y="120" width="6" height="56" rx="3" fill="#8F86D8"/>
+<rect x="278" y="150" width="6" height="80" rx="3" fill="#8F86D8"/>
+<!-- reels-style UI: heart, comment, share -->
+<g opacity="0.9">
+<path d="M238,330 C222,318 218,304 228,300 C233,298 238,302 238,305 C238,302 243,298 248,300 C258,304 254,318 238,330 Z" fill="#FF6B8F"/>
+<rect x="226" y="350" width="24" height="18" rx="6" fill="#FFFFFF" opacity="0.85"/><path d="M232,368 L230,376 L240,368 Z" fill="#FFFFFF" opacity="0.85"/>
+<path d="M228,400 L248,392 L240,412 L238,402 Z" fill="#FFFFFF" opacity="0.85"/>
+<rect x="44" y="462" width="120" height="10" rx="5" fill="#FFFFFF" opacity="0.7"/>
+<rect x="44" y="478" width="80" height="8" rx="4" fill="#FFFFFF" opacity="0.45"/>
+<circle cx="56" cy="440" r="12" fill="url(#phr)"/>
+</g></svg>

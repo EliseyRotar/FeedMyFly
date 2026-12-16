@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.feedmyfly.audio.BuzzSynth
+import com.feedmyfly.audio.Sfx
 import com.feedmyfly.brain.Connectome
 import com.feedmyfly.game.Config
 import com.feedmyfly.game.FactRole
@@ -30,6 +31,7 @@ class FlyViewModel(app: Application) : AndroidViewModel(app) {
     private val store = SaveStore(app)
     private val world = GameWorld(connectome, store.load())
     private val buzz = BuzzSynth()
+    private val sfx = Sfx(app).apply { enabled = store.soundEnabled }
 
     private val _state = MutableStateFlow(world.state)
     val state: StateFlow<FlyState> = _state.asStateFlow()
@@ -41,7 +43,7 @@ class FlyViewModel(app: Application) : AndroidViewModel(app) {
     val selectedNeuron: StateFlow<Int?> = _selectedNeuron.asStateFlow()
 
     var soundEnabled: Boolean = store.soundEnabled
-        set(v) { field = v; store.soundEnabled = v; if (!v) buzz.stop() }
+        set(v) { field = v; store.soundEnabled = v; sfx.enabled = v; if (!v) buzz.stop() }
     var reduceMotion: Boolean = store.reduceMotion
         set(v) { field = v; store.reduceMotion = v }
     var showDebug: Boolean = store.showDebug
@@ -66,13 +68,32 @@ class FlyViewModel(app: Application) : AndroidViewModel(app) {
         while (isActive) {
             val s = world.tick()
             _state.value = s
-            world.pendingFact?.let { if (_fact.value == null) { _fact.value = it; world.consumeFact() } }
+            world.pendingFact?.let {
+                if (_fact.value == null) { _fact.value = it; world.consumeFact(); sfx.play(Sfx.Cue.CHIME, 0.8f) }
+            }
             if (soundEnabled) buzz.update(s) else buzz.stop()
+            cueSounds(s)
             if (s.tick % 100L == 0L) persist()
             next += Config.TICK_MS * 1_000_000
             val wait = (next - System.nanoTime()) / 1_000_000
             if (wait > 0) delay(wait) else next = System.nanoTime()
         }
+    }
+
+    /** Sounds follow the fly's state, so they mark what the brain actually did. */
+    private var wasEating = false
+    private var wasGrooming = false
+    private var wasEscaping = false
+    private var wasAsleep = false
+
+    private fun cueSounds(s: com.feedmyfly.game.FlyState) {
+        if (s.eating && !wasEating) sfx.play(Sfx.Cue.SLURP, 0.8f)
+        if (s.eating && s.tick % 7L == 0L) sfx.play(Sfx.Cue.MUNCH, 0.5f)
+        if (s.escaping && !wasEscaping) sfx.play(Sfx.Cue.WHOOSH, 0.9f)
+        if (s.grooming && !wasGrooming) sfx.play(Sfx.Cue.BUBBLE, 0.5f)
+        if (s.asleep && !wasAsleep) sfx.play(Sfx.Cue.SNORE, 0.6f)
+        else if (s.asleep && s.tick % 55L == 0L) sfx.play(Sfx.Cue.SNORE, 0.45f)
+        wasEating = s.eating; wasGrooming = s.grooming; wasEscaping = s.escaping; wasAsleep = s.asleep
     }
 
     private fun persist() {
@@ -81,16 +102,27 @@ class FlyViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ---- player actions ----
-    fun feed(food: Food) = world.feed(food)
+    fun feed(food: Food) {
+        world.feed(food)
+        sfx.play(if (food.bitter > 0.5) Sfx.Cue.YUCK else Sfx.Cue.TAP, 0.8f)
+    }
     fun loom(side: String) = world.loom(side)
-    fun rub() = world.rub()
-    fun swipeReel() = world.swipeReel()
+    fun rub() {
+        world.rub()
+        if (world.state.tick % 6L == 0L) sfx.play(Sfx.Cue.SPLASH, 0.35f)
+    }
+    fun swipeReel() {
+        world.swipeReel()
+        sfx.play(Sfx.Cue.SWIPE, 0.6f)
+    }
     fun reward() = world.reward()
     fun punish() = world.punish()
     fun smell(glomerulus: String) = world.smell(glomerulus)
     fun enter(room: Room) = world.enter(room)
     fun selectNeuron(i: Int?) { _selectedNeuron.value = i }
     fun dismissFact() { _fact.value = null }
+
+    fun playDiscovery() = sfx.play(Sfx.Cue.CHIME, 0.8f)
 
     fun resetMemories() {
         world.forget()
@@ -100,6 +132,6 @@ class FlyViewModel(app: Application) : AndroidViewModel(app) {
     fun onPause() { buzz.stop(); persist() }
 
     override fun onCleared() {
-        buzz.release(); persist(); super.onCleared()
+        buzz.release(); sfx.release(); persist(); super.onCleared()
     }
 }
