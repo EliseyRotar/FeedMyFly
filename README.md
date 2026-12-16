@@ -83,7 +83,7 @@ engine is tested against them:
 | Johnston's organ | DNg11 reaches 0.85 / 0.87 |
 | reel cells | PAM dopamine mean 0.36 |
 | sugar + bitter | MN9 held at 0.38 / 0.27, below threshold |
-| reward pairing | CS+ valence 0.024 → 0.051 |
+| reward pairing | CS+ valence 0.024 → 0.051, unpaired odour stays behind |
 
 The tests also assert that the same stimulus sequence always produces identical
 states, down to the bit.
@@ -113,7 +113,10 @@ and the [FlyWire annotations](https://github.com/flyconnectome/flywire_annotatio
 | Escape | 24 LPLC2 and LC4 looming detectors → relays → DNp01 pair (Giant Fibers) |
 | Grooming | 24 Johnston's organ neurons → relays → DNg11 pair |
 | Reward | 10 visual relay cells → 14 PAM dopamine neurons |
-| Learning | 32 olfactory receptor neurons, 12 projection neurons, 148 Kenyon cells, 14 MBONs, 4 PPL1 |
+| Learning | 32 olfactory receptor neurons, 12 projection neurons, 148 Kenyon cells, 14 MBONs, 4 PPL1 punishment neurons |
+
+Plus 72 interneurons that carry the signal between them. 91 distinct cell
+types in all.
 
 ## Building the app
 
