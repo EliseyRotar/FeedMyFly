@@ -173,14 +173,17 @@ Three details make it work rather than merely look like it works:
   and does its own updating. CI fails the build if the permission ever leaks
   into the Play APK.
 
-Publishing a new version is one tag:
+Publishing a new version takes one tag:
 
 ```bash
 git tag v2.2.0 && git push origin v2.2.0
 ```
 
-CI builds it, writes `update.json`, and attaches both to the release. Every
-installed copy offers it at the next launch.
+Or, with no git at hand: open the **Actions** tab, pick **Build**, press **Run
+workflow**, and type the tag into the box. The workflow creates the tag itself.
+
+Either way CI builds the APK, writes `update.json`, and attaches both to the
+release. Every installed copy offers it at the next launch.
 
 ## Building it yourself
 

@@ -6,6 +6,11 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Publish a release under this tag, e.g. v2.1.0. Leave empty to only build."
+        required: false
+        default: ""
 
 jobs:
   build:
@@ -68,13 +73,18 @@ jobs:
           path: app/build/reports/tests/
 
   release:
-    # A tag like v2.1.0 publishes the APK plus the update.json that installed
-    # copies of the app poll on launch.
+    # Publishes the APK plus the update.json that installed copies of the app
+    # poll on launch. Two ways in: push a tag like v2.1.0, or run this workflow
+    # from the Actions tab and type the tag in. The second needs no git at all.
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.release_tag }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -108,13 +118,15 @@ jobs:
           python3 tools/write_update_manifest.py \
             --apk app/build/outputs/apk/sideload/release/app-sideload-release.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --tag "${GITHUB_REF_NAME}" \
+            --tag "$TAG" \
             --version "$(./gradlew -q printVersion | tail -1)" \
             --out update.json
           cat update.json
 
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.TAG }}
+          name: Feed My Fly ${{ env.TAG }}
           files: |
             app/build/outputs/apk/sideload/release/app-sideload-release.apk
             update.json
