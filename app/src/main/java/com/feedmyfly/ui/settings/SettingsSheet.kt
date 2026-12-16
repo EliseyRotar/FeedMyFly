@@ -26,19 +26,27 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.feedmyfly.BuildConfig
 import com.feedmyfly.FlyViewModel
 import com.feedmyfly.Language
 import com.feedmyfly.R
+import com.feedmyfly.update.UpdateViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsSheet(viewModel: FlyViewModel, onDismiss: () -> Unit) {
+fun SettingsSheet(
+    viewModel: FlyViewModel,
+    onDismiss: () -> Unit,
+    updateViewModel: UpdateViewModel = viewModel(),
+) {
     val sheetState = rememberModalBottomSheetState()
     var sound by remember { mutableStateOf(viewModel.soundEnabled) }
     var motion by remember { mutableStateOf(viewModel.reduceMotion) }
     var debug by remember { mutableStateOf(viewModel.showDebug) }
     var language by remember { mutableStateOf(Language.current()) }
     var confirmForget by remember { mutableStateOf(false) }
+    var autoUpdate by remember { mutableStateOf(updateViewModel.autoUpdate) }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
@@ -63,6 +71,13 @@ fun SettingsSheet(viewModel: FlyViewModel, onDismiss: () -> Unit) {
             Toggle(stringResource(R.string.settings_sound), sound) { sound = it; viewModel.soundEnabled = it }
             Toggle(stringResource(R.string.settings_reduce_motion), motion) { motion = it; viewModel.reduceMotion = it }
             Toggle(stringResource(R.string.settings_debug), debug) { debug = it; viewModel.showDebug = it }
+            // The Play Store build has no updater of its own, so the switch would lie.
+            if (BuildConfig.SELF_UPDATE) {
+                Toggle(stringResource(R.string.settings_auto_update), autoUpdate) {
+                    autoUpdate = it
+                    updateViewModel.autoUpdate = it
+                }
+            }
 
             Spacer(Modifier.height(10.dp))
             OutlinedButton(onClick = { confirmForget = true }, modifier = Modifier.fillMaxWidth()) {

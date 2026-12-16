@@ -53,5 +53,15 @@ class SaveStore(context: Context) {
         get() = prefs.getBoolean("debug", false)
         set(v) = prefs.edit().putBoolean("debug", v).apply()
 
+    /** Sideload builds look for a new version on launch. Off means never ask the network. */
+    var autoUpdate: Boolean
+        get() = prefs.getBoolean("autoUpdate", true)
+        set(v) = prefs.edit().putBoolean("autoUpdate", v).apply()
+
+    /** A version the user said "not now" to, so the banner stops nagging about it. */
+    var skippedVersionCode: Int
+        get() = prefs.getInt("skippedVersion", 0)
+        set(v) = prefs.edit().putInt("skippedVersion", v).apply()
+
     private companion object { const val KEY = "save_v2" }
 }

@@ -21,7 +21,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.feedmyfly.FlyViewModel
 import com.feedmyfly.ui.about.AboutScreen
@@ -31,17 +39,24 @@ import com.feedmyfly.ui.fly.FlySprite
 import com.feedmyfly.ui.home.HomeScreen
 import com.feedmyfly.ui.reels.ReelsScreen
 import com.feedmyfly.ui.settings.SettingsSheet
+import com.feedmyfly.ui.update.UpdateBanner
+import com.feedmyfly.update.UpdateState
+import com.feedmyfly.update.UpdateViewModel
 
 enum class Screen { HOME, BRAIN, REELS, DEX, ABOUT }
 
 @Composable
-fun AppRoot(viewModel: FlyViewModel) {
+fun AppRoot(viewModel: FlyViewModel, updateViewModel: UpdateViewModel = viewModel()) {
     val context = LocalContext.current
     val sprite = remember { runCatching { FlySprite.load(context) }.getOrNull() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val fact by viewModel.fact.collectAsStateWithLifecycle()
     var screen by remember { mutableStateOf(Screen.HOME) }
     var settingsOpen by remember { mutableStateOf(false) }
+    val update by updateViewModel.state.collectAsStateWithLifecycle()
+
+    // One look for a new build per launch. It is silent unless there is something newer.
+    LaunchedEffect(Unit) { updateViewModel.checkOnLaunch() }
 
     // One shared animation clock so every part of the fly moves together.
     val transition = rememberInfiniteTransition(label = "clock")
@@ -69,6 +84,26 @@ fun AppRoot(viewModel: FlyViewModel) {
         ) {
             fact?.let { FactPopup(it, onDismiss = viewModel::dismissFact) }
         }
+
+        // Above the game, below the fact popup: it informs, it never interrupts.
+        UpdateBanner(
+            state = update,
+            onUpdate = {
+                when (val u = update) {
+                    is UpdateState.ReadyToInstall -> context.startActivity(updateViewModel.installIntent(u))
+                    else -> updateViewModel.primaryAction()
+                }
+            },
+            onDismiss = updateViewModel::dismiss,
+            onGrantPermission = {
+                context.startActivity(updateViewModel.permissionIntent())
+                updateViewModel.retryAfterPermission()
+            },
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .windowInsetsPadding(WindowInsets.systemBars)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+        )
 
         if (settingsOpen) SettingsSheet(viewModel, onDismiss = { settingsOpen = false })
     }

@@ -158,4 +158,21 @@
     <string name="reel_caption_6">pollen tour of the garden</string>
     <string name="reel_caption_7">bubble pops, one by one</string>
     <string name="reel_caption_8">crumb mountain: a climb</string>
+
+    <!-- Self-update (sideload builds only) -->
+    <string name="update_available_title">Version %1$s is ready</string>
+    <string name="update_available_body">A newer Feed My Fly is waiting. Your fly, its memories and its streak all stay exactly as they are.</string>
+    <string name="update_action">Update</string>
+    <string name="update_later">Not now</string>
+    <string name="update_downloading">Downloading the new version…</string>
+    <string name="update_ready_title">Ready to install</string>
+    <string name="update_ready_body">Android will ask you to confirm. That is normal for an app installed outside the Play Store.</string>
+    <string name="update_install">Install</string>
+    <string name="update_permission_title">One permission first</string>
+    <string name="update_permission_body">Android needs your go-ahead before Feed My Fly can install its own updates. It opens the right settings page for you.</string>
+    <string name="update_permission_action">Open settings</string>
+    <string name="update_failed_title">The download did not finish</string>
+    <string name="update_failed_body">Check the connection and try again. Nothing on your fly has changed.</string>
+    <string name="update_retry">Try again</string>
+    <string name="settings_auto_update">Check for updates on launch</string>
 </resources>

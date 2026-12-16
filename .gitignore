@@ -22,3 +22,5 @@ app/build/
 build/
 tools/connectome/.cache/
 __pycache__/
+# Written by CI from a secret when a real release key is configured.
+keystore/ci-override.jks

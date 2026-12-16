@@ -158,4 +158,21 @@
     <string name="reel_caption_6">tour del polline in giardino</string>
     <string name="reel_caption_7">bolle che scoppiano, una a una</string>
     <string name="reel_caption_8">montagna di briciole: la scalata</string>
+
+    <!-- Autoaggiornamento (solo build sideload) -->
+    <string name="update_available_title">La versione %1$s \u00e8 pronta</string>
+    <string name="update_available_body">C\u2019\u00e8 un Feed My Fly pi\u00f9 recente. La tua mosca, i suoi ricordi e la tua striscia di giorni restano esattamente come sono.</string>
+    <string name="update_action">Aggiorna</string>
+    <string name="update_later">Non ora</string>
+    <string name="update_downloading">Sto scaricando la nuova versione\u2026</string>
+    <string name="update_ready_title">Pronta da installare</string>
+    <string name="update_ready_body">Android ti chieder\u00e0 di confermare. \u00c8 normale per un\u2019app installata fuori dal Play Store.</string>
+    <string name="update_install">Installa</string>
+    <string name="update_permission_title">Prima un permesso</string>
+    <string name="update_permission_body">Android vuole il tuo consenso prima che Feed My Fly possa installare i propri aggiornamenti. Ti apre la pagina giusta delle impostazioni.</string>
+    <string name="update_permission_action">Apri impostazioni</string>
+    <string name="update_failed_title">Il download non \u00e8 andato a buon fine</string>
+    <string name="update_failed_body">Controlla la connessione e riprova. Sulla tua mosca non \u00e8 cambiato nulla.</string>
+    <string name="update_retry">Riprova</string>
+    <string name="settings_auto_update">Cerca aggiornamenti all\u2019avvio</string>
 </resources>

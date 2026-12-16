@@ -118,16 +118,72 @@ and the [FlyWire annotations](https://github.com/flyconnectome/flywire_annotatio
 Plus 72 interneurons that carry the signal between them. 91 distinct cell
 types in all.
 
-## Building the app
+## Playing it on your own machine
+
+One command, on macOS or Linux:
 
 ```bash
-./gradlew assembleDebug
+tools/play.sh
 ```
 
-The APK lands in `app/build/outputs/apk/debug/`. Every push also builds it on
-GitHub Actions, so you can download the APK from the Actions tab without
-installing anything locally. Pushing a tag like `v2.0.0` publishes it as a
-release.
+On Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\play.ps1
+```
+
+It installs the Android command-line tools if they are missing (not the whole
+of Android Studio: about 1.5 GB instead of 10), uses a plugged-in phone if there
+is one and otherwise creates a throwaway emulator, downloads the latest release
+APK and starts the app. Everything it downloads lives under `~/.feedmyfly`
+(`%LOCALAPPDATA%\FeedMyFly` on Windows), so deleting that folder undoes it.
+
+You only ever run it once. After that the app updates itself.
+
+## How the app updates itself
+
+The `sideload` build looks at
+`releases/latest/download/update.json` when it starts. If the `versionCode`
+there is higher than its own, a card appears at the top of the home screen; one
+tap downloads the APK and hands it to Android's installer. Android always asks
+the user to confirm an install — no sideloaded app can replace itself silently,
+and that is a good thing.
+
+Three details make it work rather than merely look like it works:
+
+- **A fixed signing key.** Android refuses to install an update whose signature
+  differs from the installed copy. `keystore/dev-sideload.jks` is committed on
+  purpose so that every release carries one signature. It is a development key
+  and is **not** a secret; CI replaces it when the `SIDELOAD_KEYSTORE_B64`
+  secret exists, and it must never be reused as a Play Store upload key.
+- **A plain file, not the GitHub API.** The API allows 60 anonymous requests an
+  hour per IP address, which a school or a household shares. A release asset has
+  no such limit.
+- **Two flavours.** `sideload` carries `REQUEST_INSTALL_PACKAGES` and the
+  updater. `play` carries neither, because Google Play restricts that permission
+  and does its own updating. CI fails the build if the permission ever leaks
+  into the Play APK.
+
+Publishing a new version is one tag:
+
+```bash
+git tag v2.2.0 && git push origin v2.2.0
+```
+
+CI builds it, writes `update.json`, and attaches both to the release. Every
+installed copy offers it at the next launch.
+
+## Building it yourself
+
+```bash
+./gradlew assembleSideloadDebug      # the one to develop against
+./gradlew assembleSideloadRelease    # what the releases ship
+./gradlew assemblePlayRelease        # no updater, no install permission
+```
+
+The APKs land in `app/build/outputs/apk/<flavour>/<type>/`. Every push also
+builds them on GitHub Actions, so you can download one from the Actions tab
+without installing anything locally.
 
 Requirements: Android 8.0 (API 26) or newer, JDK 17.
 

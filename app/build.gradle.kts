@@ -13,8 +13,27 @@ android {
         applicationId = "com.feedmyfly"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "2.1.0"
+    }
+
+    signingConfigs {
+        create("sideload") {
+            // A throwaway key, committed on purpose: every sideload APK must carry the SAME
+            // signature or Android refuses to install it over the previous one. It is not a
+            // secret and MUST NOT be reused as the Play Store upload key.
+            // CI overrides it when the SIDELOAD_KEYSTORE_B64 secret exists.
+            val override = rootProject.file("keystore/ci-override.jks")
+            storeFile = if (override.exists()) override else rootProject.file("keystore/dev-sideload.jks")
+            // CI sets these to an empty string when the secret is absent, so a plain
+            // elvis would hand the signer "" and the build would fail there.
+            fun env(name: String, fallback: String) =
+                System.getenv(name)?.takeIf { it.isNotBlank() } ?: fallback
+
+            storePassword = env("SIDELOAD_STORE_PASSWORD", "feedmyfly")
+            keyAlias = env("SIDELOAD_KEY_ALIAS", "feedmyfly")
+            keyPassword = env("SIDELOAD_KEY_PASSWORD", "feedmyfly")
+        }
     }
 
     buildTypes {
@@ -22,8 +41,28 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Signed with the debug key until a Play Store upload key exists, so the APK installs.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("sideload")
+        }
+    }
+
+    flavorDimensions += "channel"
+    productFlavors {
+        // Installed by hand from a GitHub release. Updates itself from the same place.
+        create("sideload") {
+            dimension = "channel"
+            buildConfigField("boolean", "SELF_UPDATE", "true")
+            buildConfigField(
+                "String",
+                "UPDATE_MANIFEST_URL",
+                "\"https://github.com/EliseyRotar/FeedMyFly/releases/latest/download/update.json\"",
+            )
+        }
+        // For the Play Store. No REQUEST_INSTALL_PACKAGES permission (Play restricts it) and
+        // no updater, because Play does the updating.
+        create("play") {
+            dimension = "channel"
+            buildConfigField("boolean", "SELF_UPDATE", "false")
+            buildConfigField("String", "UPDATE_MANIFEST_URL", "\"\"")
         }
     }
     compileOptions {
@@ -31,7 +70,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     androidResources { generateLocaleConfig = true }
     testOptions {
         unitTests.isReturnDefaultValues = true
@@ -57,4 +99,11 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+}
+
+// Used by CI to write the update.json that shipped apps poll.
+tasks.register("printVersion") {
+    val code = android.defaultConfig.versionCode
+    val name = android.defaultConfig.versionName
+    doLast { println("$code $name") }
 }
