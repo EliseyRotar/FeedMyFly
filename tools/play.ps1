@@ -83,7 +83,19 @@ $Apk = Join-Path $HomeDir $ApkName
 try {
     Invoke-WebRequest -Uri "https://github.com/$Repo/releases/latest/download/$ApkName" -OutFile $Apk -UseBasicParsing
 } catch {
-    Die "Could not download the APK. Is there a published release at https://github.com/$Repo/releases/latest ?"
+    Die @"
+No published release to download yet.
+
+  Someone with push access creates one with a single tag:
+
+      git tag v2.1.0 && git push origin v2.1.0
+
+  GitHub Actions then builds the APK and attaches it, together with the
+  update.json this app reads to keep itself current. It takes a few minutes.
+  Watch it at https://github.com/$Repo/actions
+
+  Then run this script again.
+"@
 }
 
 # A download that landed on an error page would be a few hundred bytes.

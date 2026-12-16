@@ -92,8 +92,17 @@ APK="$HOME_DIR/$APK_NAME"
 curl -fL --retry 3 --progress-bar \
   -o "$APK" \
   "https://github.com/$REPO/releases/latest/download/$APK_NAME" \
-  || die "Could not download the APK. Is there a published release at
-  https://github.com/$REPO/releases/latest ?"
+  || die "No published release to download yet.
+
+  Someone with push access creates one with a single tag:
+
+      git tag v2.1.0 && git push origin v2.1.0
+
+  GitHub Actions then builds the APK and attaches it, together with the
+  update.json this app reads to keep itself current. It takes a few minutes.
+  Watch it at https://github.com/$REPO/actions
+
+  Then run this script again."
 
 # A download that lands on an error page would be a few hundred bytes.
 SIZE=$(wc -c < "$APK")
