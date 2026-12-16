@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Feed My Fly Contributors
+Copyright (c) 2025 Feed My Fly contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,7 +21,26 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-FlyWire Connectome Data Notice:
-The biological connectome data (/app/src/main/assets/connectome.json) is derived from the
-FlyWire whole-brain connectome dataset (Dorkenwald et al., 2024; Shiu et al., 2024; Schlegel et al., 2024)
-and is licensed under Creative Commons Attribution 4.0 International (CC-BY 4.0).
+
+THE CONNECTOME DATA IS NOT COVERED BY THE MIT LICENSE ABOVE.
+
+app/src/main/assets/connectome.json is derived from the FlyWire adult fly brain
+connectome (FAFB, materialization v783), which is released under the Creative
+Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0):
+
+    https://creativecommons.org/licenses/by-nc/4.0/
+
+NonCommercial means this data file may not be used for commercial purposes
+without permission from the data owners. Any commercial release of this app
+(paid download, in-app purchases, advertising) requires either written
+permission for the FlyWire data or replacing connectome.json with data under a
+license that allows it. See https://codex.flywire.ai for the current terms.
+
+Please cite:
+  Dorkenwald S. et al. (2024). Neuronal wiring diagram of an adult brain.
+  Nature 634, 124-138.
+  Schlegel P. et al. (2024). Whole-brain annotation and multi-connectome cell
+  typing of Drosophila. Nature 634, 139-152.
+  Shiu P. K. et al. (2024). A leaky integrate-and-fire computational model
+  based on the connectome of the entire adult Drosophila brain reveals
+  insights into sensorimotor processing. Nature 634, 210-219.
