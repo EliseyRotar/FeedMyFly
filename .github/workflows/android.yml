@@ -25,11 +25,32 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
+      - name: Build release APK (catches shrinker and R8 breakage)
+        run: ./gradlew assembleRelease
+
+      - name: Check the release APK still contains the fly
+        run: |
+          python3 - <<'EOF'
+          import zipfile, sys
+          z = zipfile.ZipFile("app/build/outputs/apk/release/app-release.apk")
+          names = z.namelist()
+          size = sum(i.file_size for i in z.infolist()
+                     if i.filename.startswith("res/") and i.filename.endswith((".png", ".webp")))
+          wavs = sum(1 for n in names if n.endswith(".wav"))
+          print("image bytes", size, "wavs", wavs)
+          if size < 3_000_000:
+              sys.exit("resource shrinker stripped the artwork")
+          if wavs < 10:
+              sys.exit("resource shrinker stripped the sounds")
+          EOF
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: feedmyfly-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: feedmyfly-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Upload test report on failure

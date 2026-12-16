@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The fly's parts are looked up by name at runtime (FlySprite reads
+  fly_manifest.json and resolves each part with getIdentifier), so the resource
+  shrinker cannot see those references and would strip the whole fly from a
+  release build. Room, prop and sound resources are listed too, to keep this
+  rule honest if any of them ever moves to a by-name lookup.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/fly_*,@drawable/room_*,@drawable/prop_*,@drawable/ic_launcher_fg,@raw/sfx_*,@raw/ambient_*"
+    tools:shrinkMode="strict" />
