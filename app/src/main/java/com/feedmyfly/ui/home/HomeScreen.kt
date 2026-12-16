@@ -100,9 +100,9 @@ fun HomeScreen(
                     reduceMotion = viewModel.reduceMotion,
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
-                        .fillMaxWidth(0.76f)
+                        .fillMaxWidth(0.82f)
                         .aspectRatio(1f)
-                        .padding(bottom = 150.dp),
+                        .padding(bottom = 206.dp),
                 )
             }
         }
